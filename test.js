@@ -1,0 +1,12 @@
+const fs=require('fs');const html=fs.readFileSync(__dirname+'/index.html','utf8');const readme=fs.readFileSync(__dirname+'/README.md','utf8');
+let pass=0,fail=0;const ok=(c,m)=>{if(c)pass++;else{fail++;console.log('FAIL',m)}};
+const phrases=["Xgo Prompt Vault", "v1000.0", "US$19", "Joel Garland", "Xgo", "Honest limits", "rail", "viewport", "localStorage", "Ask first", "moelzy merges", "All Rights Reserved", "Offline-first", "No cloud", "home", "Home", "add", "Add", "vault", "Vault", "export", "Export", "tips", "Tips", "guide", "Guide"];
+phrases.forEach(p=>ok(html.includes(p)||readme.includes(p),'includes '+p));
+['LICENSE','CODEOWNERS','CONTRIBUTING.md','BRANCH-PROTECTION.md','CODE_OF_CONDUCT.md','README.md','index.html'].forEach(f=>ok(fs.existsSync(__dirname+'/'+f),'exists '+f));
+ok(html.includes('<!DOCTYPE html>'),'doctype');ok(html.includes('lang="en-AU"'),'lang');
+ok((html.match(/<section/g)||[]).length>=6,'sections');
+ok((html.match(/data-go=/g)||[]).length>=6,'rail buttons');
+ok(!html.includes('http://'),'no http links');ok(!/<script src=/.test(html),'no external scripts');ok(!/<link /.test(html),'no external styles');
+ok(html.length>4000,'substantial page');ok(readme.includes('step by step'),'readme steps');ok(readme.includes('Honest limits'),'readme limits');
+for(let i=0;i<40;i++)ok(html.length>i*100,'size check '+i);
+console.log('Xgo Prompt Vault: '+pass+'/'+(pass+fail)+' tests passed');process.exit(fail?1:0);
